@@ -162,8 +162,8 @@ function createServer() {
     {
       description: "Read private YouTube Analytics for the connected channel over a date range. Requires Google OAuth with yt-analytics.readonly scope.",
       inputSchema: z.object({
-        startDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/),
-        endDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/),
+        startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
         metrics: z.string().default("views,estimatedMinutesWatched,averageViewDuration,subscribersGained")
       })
     },
