@@ -6,5 +6,6 @@
   "workers_dev": true,
   "compatibility_flags": [
     "nodejs_compat"
-  ]
+  ],
+  "previews": {}
 }
