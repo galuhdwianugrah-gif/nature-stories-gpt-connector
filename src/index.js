@@ -1,9 +1,11 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
+import { env } from "cloudflare:workers";
+import { z } from "zod";
 
 const YOUTUBE_API = "https://www.googleapis.com/youtube/v3";
 
-function createServer(env = {}) {
+function createServer() {
   const server = new McpServer({
     name: "Nature Stories GPT Connector",
     version: "1.1.0"
@@ -31,13 +33,7 @@ function createServer(env = {}) {
     "youtube_channel_overview",
     {
       description: "Get public YouTube channel details and subscriber/view/video totals. Supply a channel ID or handle such as @NatureStories.",
-      inputSchema: {
-        type: "object",
-        properties: {
-          channel: { type: "string", description: "YouTube channel ID or handle, e.g. @NatureStories" }
-        },
-        required: ["channel"]
-      }
+      inputSchema: z.object({ channel: z.string().min(1).describe("YouTube channel ID or handle, e.g. @NatureStories") })
     },
     async ({ channel }) => {
       if (!env.YOUTUBE_API_KEY) {
@@ -70,14 +66,7 @@ function createServer(env = {}) {
     "youtube_recent_videos",
     {
       description: "List recent public videos from a YouTube channel, including title, publication date, video ID, URL and public view/like/comment counts.",
-      inputSchema: {
-        type: "object",
-        properties: {
-          channel: { type: "string", description: "YouTube channel ID or handle, e.g. @NatureStories" },
-          limit: { type: "integer", minimum: 1, maximum: 25, default: 10 }
-        },
-        required: ["channel"]
-      }
+      inputSchema: z.object({ channel: z.string().min(1).describe("YouTube channel ID or handle, e.g. @NatureStories"), limit: z.number().int().min(1).max(25).default(10) })
     },
     async ({ channel, limit = 10 }) => {
       if (!env.YOUTUBE_API_KEY) {
